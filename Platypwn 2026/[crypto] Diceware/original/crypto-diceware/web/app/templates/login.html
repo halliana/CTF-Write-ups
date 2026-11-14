@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block body %}
+  <h1>Login</h1>
+  <form method=post>
+    <label for="username">Username:</label>
+    <input type=text name=username value="{{request.form.username }}" />
+    <label for="password"></label> Password:</label>
+    <input type=password name=password /><br>
+    <input type=submit value="Login" formaction="/login"/><br>
+    <input type=submit value="Register" formaction="/register"/>
+  </form>
+{% endblock %}

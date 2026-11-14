@@ -1,0 +1,36 @@
+Diceware — latest verified live results
+========================================
+
+Provenance: full solver run against the live challenge instance supplied by the user.
+The private target address is omitted from this record.
+
+[Archived administrator queries]
+12 retained .query files; all 12 parsed as valid 2048-bit Paillier queries
+Selector shape: (6, 6, 6, 6)
+Six archived queries matched the administrator modulus:
+  OMA00Smf.query -> [3,0,1,5] -> 659 -> mace
+  0xlJloYa.query -> [1,0,0,3] -> 219 -> cold
+  Pum4Ixwi.query -> [1,4,5,2] -> 392 -> evade
+  FtD8fCuh.query -> [0,5,3,1] -> 199 -> cleat
+  0xjNUpNt.query -> [5,2,5,3] -> 1185 -> tusk
+  eh12jzRV.query -> [0,1,3,3] -> 57 -> awake
+
+[UTF-8 callback-count oracle]
+Calibration: plaintext 0 -> 2 callbacks, HTTP 500
+Calibration: plaintext 255 -> 1 callback, HTTP 500
+72 bit probes recovered the six dice values.
+
+[Flask signing-key validation]
+Recovered phrase: mace cold evade cleat tusk awake
+A genuine session cookie validated the phrase (1 permutation tested).
+
+[Authenticated flag pages using forged sessions]
+[ADMIN] HTTP 200
+[ADMIN FLAG] PP{g00d_r34ct10n_71m3::Fwk0fLsPjvuD}
+[USER] HTTP 200
+[USER FLAG] PP{k3y_r3u53_41l0wS_r3sp0ns3_r3u5e::QZVsHB4IVBE7}
+[WARMUP] HTTP 200
+[WARMUP FLAG] PP{y0u_4r3_7h3_5rv3r_n0w::rmvNY8RkXVUM}
+
+The full all-flags run used forged sessions for all three pages. It did not reset Warmup User's password; that is a separate source-level route covered by diceware_callback_warmup.py.
+

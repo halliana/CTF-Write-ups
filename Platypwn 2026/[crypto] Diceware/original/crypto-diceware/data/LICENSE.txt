@@ -1,0 +1,5 @@
+Wordlists eff_short_wordlist_1.txt and eff_short_wordlist_2_0.txt are each © CC BY Electronic Frontier Foundation
+See also: https://www.eff.org/dice
+Resource URLs: https://eff.org/files/2016/09/08/eff_short_wordlist_1.txt, https://eff.org/files/2016/09/08/eff_short_wordlist_2_0.txt
+License: https://creativecommons.org/licenses/by/4.0/
+Modified by stripping the numeric prefixes (cut -f 2)

@@ -1,0 +1,25 @@
+{% include 'base.html' %}
+
+{% block body %}
+  <h1>{{ name }}'s Passwords</h1>
+  {% for (name, value) in entries %}
+  <p><b>{{ name }}</b>: <code>{{ value }}</code></p>
+  {% endfor %}
+  
+  <p><i>Entry creation and editing coming soon™</i></p>
+  
+  <h2>Account</h2>
+  <h3>Logout</h3>
+  <form method=post>
+      <input type=submit value="Logout" formaction="/logout"/>
+    </form>
+  <h3>Change Main Password</h3>
+  <form method=post>
+    <input type="hidden" name="username" value="{{ name }}">
+    <select name="wordlist">
+        <option value="{{wordlists_base_url}}/eff_short_wordlist_1.txt">EFF Short Words</option>
+        <option value="{{wordlists_base_url}}/eff_short_wordlist_2_0.txt">EFF Memorable Words</option>
+    </select>
+    <input type=submit value="Reset Password. Please be patient, the password will appear in your entries." formaction="/reset_password"/>
+</form>
+{% endblock %}

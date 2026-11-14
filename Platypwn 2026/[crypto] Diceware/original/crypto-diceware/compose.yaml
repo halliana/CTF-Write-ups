@@ -1,0 +1,21 @@
+services:
+  wordlists:
+    build:
+      context: '.'
+      dockerfile: 'wordlists.Containerfile'
+    ports:
+      - '127.0.0.1:8080:8080'
+  web:
+    build:
+      context: '.'
+      dockerfile: 'web.Containerfile'
+    depends_on:
+      - wordlists
+    environment:
+      WORDLIST_BASE_URL: "http://wordlists:8080"
+      PASSPHRASE_LENGTH: 6
+      FLAG_DIR: "/flags"
+    ports:
+      - '127.0.0.1:8081:8081'
+    volumes:
+      - './demo_flags:/flags'

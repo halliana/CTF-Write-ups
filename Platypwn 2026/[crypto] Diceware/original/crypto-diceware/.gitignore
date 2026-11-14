@@ -1,0 +1,4 @@
+target
+*.bin
+__pycache__
+pwmanager.db
