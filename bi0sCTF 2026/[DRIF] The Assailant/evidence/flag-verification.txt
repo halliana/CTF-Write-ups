@@ -1,0 +1,8 @@
+Captured final response from the successful live challenge session:
+
+Correct!
+
+All answers are correct!
+Flag: bi0sctf{ryug4_d3s3rv3d_4_b3tt3r_3nd1ng}
+
+replay.py submits the accepted answer vector and handles the changing modulo gate; it does not derive the forensic answers.

@@ -1,0 +1,11 @@
+Recovered from the supplied sparse VMDK by scripts/disk_evidence.py.
+
+secret.pdf inode: 1585530
+Group/index: 193/4473
+Group descriptor offset (filesystem-relative): 0x4040
+Inode table block: 6292000
+Inode offset (filesystem-relative): 0x600337900
+Extent-root offset (filesystem-relative): 0x600337928
+Inode flags: EXT4_EXTENTS_FL = 0x80000
+Expected little-endian extent magic: 0a f3
+Observed bytes: 91 7c 1a 77 52 8e ec 39 0b c7 56 50 a2 74 ad 6d

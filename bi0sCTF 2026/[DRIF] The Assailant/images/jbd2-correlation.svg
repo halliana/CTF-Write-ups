@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1580" height="940" viewBox="0 0 1580 940" role="img" aria-labelledby="title desc">
+  <title id="title">JBD2 /tmp/x recovery</title>
+  <desc id="desc">Three selected JBD2 records connect directory snapshots and an inode-table copy to the deleted /tmp/x script and show the current inode reuse.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f5f0e6}.title{font:700 34px Georgia,'Times New Roman',serif;fill:#342f29}.subtitle{font:16px Arial,sans-serif;fill:#766e62}
+      .stage{fill:#f2ede2;stroke:#c9bfad;stroke-width:1.5;stroke-dasharray:7 7}.stage-title{font:600 15px Arial,sans-serif;letter-spacing:.6px;fill:#8a8174}
+      .node{stroke-width:2;rx:13}.source{fill:#f2efe8;stroke:#7f7669}.process{fill:#e7efe7;stroke:#387b55}.store{fill:#eee9f2;stroke:#7e6693}
+      .node-title{font:700 20px Arial,sans-serif;fill:#332f29}.node-sub{font:16px Arial,sans-serif;fill:#726a5e}
+      .edge path{fill:none;stroke:#315e4a;stroke-width:4;marker-end:url(#arrow)}.edge-label{font:14px Arial,sans-serif;fill:#746b5d;text-anchor:middle}
+      .pill{fill:#faf6ed;stroke:#ddd3c1;stroke-width:1}.card{fill:#fbf7ef;stroke:#d5cbb8;stroke-width:1.5}.card-title{font:700 18px Arial,sans-serif;fill:#403a32}.card-text{font:16px Arial,sans-serif;fill:#6d655a}
+    </style>
+    <marker id="arrow" markerWidth="20" markerHeight="18" refX="19" refY="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L20,9 L0,18 Z" fill="#315e4a"/></marker>
+  </defs>
+  <rect class="bg" width="1580" height="940"/>
+  <text class="title" x="60" y="58">JBD2 /tmp/x recovery</text>
+  <text class="subtitle" x="60" y="91">Journal copies recover the deleted name and its historical inode.</text>
+
+  <g>
+    <rect class="stage" x="60" y="130" width="460" height="660" rx="18"/><text class="stage-title" x="290" y="166" text-anchor="middle">01 / JOURNAL DESCRIPTORS</text>
+    <rect class="stage" x="560" y="130" width="460" height="660" rx="18"/><text class="stage-title" x="790" y="166" text-anchor="middle">02 / JOURNAL PAYLOADS</text>
+    <rect class="stage" x="1060" y="130" width="460" height="660" rx="18"/><text class="stage-title" x="1290" y="166" text-anchor="middle">03 / FILESYSTEM INTERPRETATION</text>
+  </g>
+
+  <g class="edge">
+    <path d="M520 244 H585"/>
+    <path d="M520 364 H585"/>
+    <path d="M520 364 H535 V484 H585"/>
+    <path d="M520 484 H545 V604 H585"/>
+    <path d="M520 724 H585"/>
+    <path d="M995 244 H1080"/>
+    <path d="M995 364 H1080"/>
+    <path d="M995 484 H1080"/>
+    <path d="M995 604 H1080"/>
+    <path d="M995 724 H1080"/>
+  </g>
+  <g>
+    <rect class="pill" x="518" y="216" width="70" height="23" rx="8"/><text class="edge-label" x="553" y="232">dir block</text>
+    <rect class="pill" x="518" y="336" width="70" height="23" rx="8"/><text class="edge-label" x="553" y="352">dir block</text>
+    <rect class="pill" x="515" y="430" width="78" height="23" rx="8"/><text class="edge-label" x="554" y="446">inode table</text>
+    <rect class="pill" x="510" y="570" width="88" height="23" rx="8"/><text class="edge-label" x="554" y="586">dir block</text>
+    <rect class="pill" x="520" y="696" width="66" height="23" rx="8"/><text class="edge-label" x="553" y="712">lookup</text>
+    <rect class="pill" x="995" y="216" width="78" height="23" rx="8"/><text class="edge-label" x="1034" y="232">snapshot</text>
+    <rect class="pill" x="995" y="336" width="84" height="23" rx="8"/><text class="edge-label" x="1037" y="352">dir entry</text>
+    <rect class="pill" x="995" y="456" width="80" height="23" rx="8"/><text class="edge-label" x="1035" y="472">inode bytes</text>
+    <rect class="pill" x="995" y="576" width="84" height="23" rx="8"/><text class="edge-label" x="1037" y="592">dir entry</text>
+    <rect class="pill" x="995" y="696" width="80" height="23" rx="8"/><text class="edge-label" x="1035" y="712">current path</text>
+  </g>
+
+  <g>
+    <rect class="node source" x="85" y="198" width="410" height="92" rx="13"/>
+    <text class="node-title" x="290" y="234" text-anchor="middle">Descriptor 16767</text><text class="node-sub" x="290" y="261" text-anchor="middle">sequence 54994</text>
+
+    <rect class="node source" x="85" y="318" width="410" height="92" rx="13"/>
+    <text class="node-title" x="290" y="354" text-anchor="middle">Descriptor 17923</text><text class="node-sub" x="290" y="381" text-anchor="middle">sequence 55079</text>
+
+    <rect class="node source" x="85" y="438" width="410" height="92" rx="13"/>
+    <text class="node-title" x="290" y="474" text-anchor="middle">Descriptor 24112</text><text class="node-sub" x="290" y="501" text-anchor="middle">sequence 52560</text>
+
+    <rect class="node store" x="85" y="678" width="410" height="92" rx="13"/>
+    <text class="node-title" x="290" y="714" text-anchor="middle">Current inode table</text><text class="node-sub" x="290" y="741" text-anchor="middle">present-day lookup</text>
+
+    <rect class="node store" x="585" y="198" width="410" height="92" rx="13"/>
+    <text class="node-title" x="790" y="234" text-anchor="middle">Journal block 16772</text><text class="node-sub" x="790" y="261" text-anchor="middle">directory snapshot</text>
+
+    <rect class="node store" x="585" y="318" width="410" height="92" rx="13"/>
+    <text class="node-title" x="790" y="354" text-anchor="middle">Journal block 17928</text><text class="node-sub" x="790" y="381" text-anchor="middle">copy of filesystem block 4726817</text>
+
+    <rect class="node store" x="585" y="438" width="410" height="92" rx="13"/>
+    <text class="node-title" x="790" y="474" text-anchor="middle">Journal block 17926</text><text class="node-sub" x="790" y="501" text-anchor="middle">copy of filesystem block 4718797</text>
+
+    <rect class="node store" x="585" y="558" width="410" height="92" rx="13"/>
+    <text class="node-title" x="790" y="594" text-anchor="middle">Journal block 24117</text><text class="node-sub" x="790" y="621" text-anchor="middle">directory snapshot</text>
+
+    <rect class="node store" x="585" y="678" width="410" height="92" rx="13"/>
+    <text class="node-title" x="790" y="714" text-anchor="middle">Inode 1182430</text><text class="node-sub" x="790" y="741" text-anchor="middle">current table record</text>
+
+    <rect class="node process" x="1080" y="198" width="410" height="92" rx="13"/>
+    <text class="node-title" x="1285" y="234" text-anchor="middle">No /tmp/x entry</text><text class="node-sub" x="1285" y="261" text-anchor="middle">no reference to inode 1182430</text>
+
+    <rect class="node process" x="1080" y="318" width="410" height="92" rx="13"/>
+    <text class="node-title" x="1285" y="354" text-anchor="middle">/tmp/x → inode 1182430</text><text class="node-sub" x="1285" y="381" text-anchor="middle">historical directory entry</text>
+
+    <rect class="node process" x="1080" y="438" width="410" height="92" rx="13"/>
+    <text class="node-title" x="1285" y="468" text-anchor="middle">Historical inode 1182430</text>
+    <text class="node-sub" x="1285" y="492" text-anchor="middle">319 B · extent → filesystem block 6133905</text>
+    <text class="node-sub" x="1285" y="514" text-anchor="middle">recovered shell script</text>
+
+    <rect class="node process" x="1080" y="558" width="410" height="92" rx="13"/>
+    <text class="node-title" x="1285" y="594" text-anchor="middle">systemd-private entry</text><text class="node-sub" x="1285" y="621" text-anchor="middle">names inode 1182430</text>
+
+    <rect class="node process" x="1080" y="678" width="410" height="92" rx="13"/>
+    <text class="node-title" x="1285" y="714" text-anchor="middle">/etc/default/ssh</text><text class="node-sub" x="1285" y="741" text-anchor="middle">133 B · current block 6133943</text>
+  </g>
+
+  <rect class="card" x="60" y="815" width="1460" height="90" rx="14"/>
+  <text class="card-title" x="84" y="846">How to read these records</text>
+  <text class="card-text" x="84" y="872">Selected question-relevant records are listed in descriptor-block order, not commit-time chronology; the JBD2 journal is circular.</text>
+  <text class="card-text" x="84" y="893">These snapshots are not a count of every write to the directory or inode table.</text>
+</svg>

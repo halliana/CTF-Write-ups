@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="780" viewBox="0 0 1440 780" role="img" aria-labelledby="title desc">
+  <title id="title">LiME library recovery</title>
+  <desc id="desc">A LiME physical-memory capture identifies the sleeping process, its address space and the .mod and .sys VMAs; page walks recover resident ELF pages by file offset.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f5f0e6}.title{font:700 34px Georgia,'Times New Roman',serif;fill:#342f29}.subtitle{font:16px Arial,sans-serif;fill:#766e62}
+      .stage{fill:#f2ede2;stroke:#c9bfad;stroke-width:1.5;stroke-dasharray:7 7}.stage-title{font:600 15px Arial,sans-serif;letter-spacing:.6px;fill:#8a8174}
+      .node{stroke-width:2;rx:13}.input{fill:#f2efe8;stroke:#7f7669}.process{fill:#e7efe7;stroke:#387b55}.store{fill:#eee9f2;stroke:#7e6693}
+      .node-title{font:700 20px Arial,sans-serif;fill:#332f29}.node-sub{font:16px Arial,sans-serif;fill:#726a5e}
+      .edge path{fill:none;stroke:#315e4a;stroke-width:4;marker-end:url(#arrow)}
+      .card{fill:#fbf7ef;stroke:#d5cbb8;stroke-width:1.5}.card-title{font:700 18px Arial,sans-serif;fill:#403a32}.card-text{font:16px Arial,sans-serif;fill:#6d655a}
+    </style>
+    <marker id="arrow" markerWidth="20" markerHeight="18" refX="19" refY="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L20,9 L0,18 Z" fill="#315e4a"/></marker>
+  </defs>
+  <rect class="bg" width="1440" height="780"/>
+  <text class="title" x="60" y="58">LiME library recovery</text>
+  <text class="subtitle" x="60" y="91">Follow the numbered stages left to right; the address space branches into .mod and .sys.</text>
+
+  <g>
+    <rect class="stage" x="50" y="130" width="250" height="450" rx="18"/><text class="stage-title" x="175" y="166" text-anchor="middle">01 / MEMORY IMAGE</text>
+    <rect class="stage" x="320" y="130" width="250" height="450" rx="18"/><text class="stage-title" x="445" y="166" text-anchor="middle">02 / PROCESS</text>
+    <rect class="stage" x="590" y="130" width="250" height="450" rx="18"/><text class="stage-title" x="715" y="166" text-anchor="middle">03 / ADDRESS SPACE</text>
+    <rect class="stage" x="860" y="130" width="250" height="450" rx="18"/><text class="stage-title" x="985" y="166" text-anchor="middle">04 / VMAS</text>
+    <rect class="stage" x="1130" y="130" width="250" height="450" rx="18"/><text class="stage-title" x="1255" y="166" text-anchor="middle">05 / RECOVERED PAGES</text>
+  </g>
+
+  <g class="edge">
+    <path d="M280 375 H340"/>
+    <path d="M550 375 H610"/>
+    <path d="M820 375 H845 V275 H880"/>
+    <path d="M820 375 H845 V465 H880"/>
+    <path d="M1090 275 H1150"/>
+    <path d="M1090 465 H1150"/>
+  </g>
+  <g>
+    <rect class="node input" x="70" y="330" width="210" height="90" rx="13"/>
+    <text class="node-title" x="175" y="366" text-anchor="middle">LiME capture</text><text class="node-sub" x="175" y="394" text-anchor="middle">physical segments</text>
+
+    <rect class="node process" x="340" y="330" width="210" height="90" rx="13"/>
+    <text class="node-title" x="445" y="366" text-anchor="middle">task_struct</text><text class="node-sub" x="445" y="394" text-anchor="middle">PID 3521 · sleep</text>
+
+    <rect class="node process" x="610" y="330" width="210" height="90" rx="13"/>
+    <text class="node-title" x="715" y="366" text-anchor="middle">mm + Maple tree</text><text class="node-sub" x="715" y="394" text-anchor="middle">process address space</text>
+
+    <rect class="node process" x="880" y="230" width="210" height="90" rx="13"/>
+    <text class="node-title" x="985" y="266" text-anchor="middle">.mod VMA</text><text class="node-sub" x="985" y="294" text-anchor="middle">base 0x77afffdbc000</text>
+
+    <rect class="node process" x="880" y="420" width="210" height="90" rx="13"/>
+    <text class="node-title" x="985" y="456" text-anchor="middle">.sys VMA</text><text class="node-sub" x="985" y="484" text-anchor="middle">base 0x77afffdc1000</text>
+
+    <rect class="node store" x="1150" y="230" width="210" height="90" rx="13"/>
+    <text class="node-title" x="1255" y="266" text-anchor="middle">mod.so</text><text class="node-sub" x="1255" y="294" text-anchor="middle">4 pages · 16,384 B</text>
+
+    <rect class="node store" x="1150" y="420" width="210" height="90" rx="13"/>
+    <text class="node-title" x="1255" y="456" text-anchor="middle">sys.so</text><text class="node-sub" x="1255" y="484" text-anchor="middle">5 pages · 20,480 B</text>
+  </g>
+
+  <rect class="card" x="50" y="600" width="1330" height="165" rx="14"/>
+  <text class="card-title" x="76" y="632">How the pages were recovered</text>
+  <text class="card-text" x="76" y="662">Candidate task_struct: physical 0x13e028000; PID 3521, comm=sleep.</text>
+  <text class="card-text" x="76" y="690">Walk task_struct.mm → Maple tree → VMAs, then PGD → PUD → PMD → PTE → LiME frame.</text>
+  <text class="card-text" x="76" y="718">Copy present 4 KiB pages by file offset; absent pages are zero-filled.</text>
+</svg>

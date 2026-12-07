@@ -1,0 +1,7 @@
+Command:
+  python scripts/q12_relocations.py evidence/sys.so --base 0x77afffdc1000
+
+Output:
+  runtime_base=0x77afffdc1000
+  rela_file_offset=0x958 rela_size=0x138
+  r_offset=0x4fc8 relocation=R_X86_64_GLOB_DAT symbol=asm_syscall_hook addend=0

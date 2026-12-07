@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="640" viewBox="0 0 1440 640" role="img" aria-labelledby="title desc">
+  <title id="title">Zpoline trampoline byte map</title>
+  <desc id="desc">The trampoline reserves 512 NOP slots, adjusts the stack, loads the syscall hook address into r11, and jumps to asm_syscall_hook. The immediate begins at offset 0x209.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f5f0e6}.title{font:700 34px Georgia,'Times New Roman',serif;fill:#342f29}.subtitle{font:16px Arial,sans-serif;fill:#766e62}
+      .frame{fill:#f2ede2;stroke:#c9bfad;stroke-width:1.5}.node{stroke-width:2;rx:13}.code{fill:#e7efe7;stroke:#387b55}.hook{fill:#f2efe8;stroke:#7f7669}
+      .offset{font:700 18px Consolas,'Courier New',monospace;fill:#403a32}.node-title{font:700 19px Arial,sans-serif;fill:#332f29}.node-sub{font:16px Arial,sans-serif;fill:#726a5e}
+      .stage-title{font:600 15px Arial,sans-serif;letter-spacing:.6px;fill:#8a8174}.edge path{fill:none;stroke:#315e4a;stroke-width:4;marker-end:url(#arrow)}.edge-label{font:14px Arial,sans-serif;fill:#746b5d;text-anchor:middle}
+      .pill{fill:#faf6ed;stroke:#ddd3c1;stroke-width:1}.card{fill:#fbf7ef;stroke:#d5cbb8;stroke-width:1.5}.card-title{font:700 18px Arial,sans-serif;fill:#403a32}.card-text{font:16px Arial,sans-serif;fill:#6d655a}
+    </style>
+    <marker id="arrow" markerWidth="20" markerHeight="18" refX="19" refY="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L20,9 L0,18 Z" fill="#315e4a"/></marker>
+  </defs>
+  <rect class="bg" width="1440" height="640"/>
+  <text class="title" x="60" y="58">Zpoline trampoline byte map</text>
+  <text class="subtitle" x="60" y="91">Q10–Q12 · recovered trampoline layout and ELF relocation evidence</text>
+
+  <rect class="frame" x="50" y="135" width="1340" height="275" rx="18"/>
+  <text class="stage-title" x="78" y="171">TRAMPOLINE CODE</text>
+  <text class="edge-label" x="1320" y="171" text-anchor="end">SCHEMATIC SPACING · NOT BYTE-SCALE</text>
+
+  <g class="edge">
+    <path d="M295 292 H365"/>
+    <path d="M550 292 H610"/>
+    <path d="M845 292 H905"/>
+    <path d="M1095 292 H1155"/>
+  </g>
+  <g>
+    <rect class="pill" x="302" y="254" width="56" height="22" rx="8"/><text class="edge-label" x="330" y="269">next</text>
+    <rect class="pill" x="568" y="254" width="36" height="22" rx="8"/><text class="edge-label" x="586" y="269">next</text>
+    <rect class="pill" x="845" y="254" width="60" height="22" rx="8"/><text class="edge-label" x="875" y="269">load r11</text>
+    <rect class="pill" x="1098" y="254" width="54" height="22" rx="8"/><text class="edge-label" x="1125" y="269">branch</text>
+  </g>
+
+  <g>
+    <rect class="node code" x="75" y="205" width="220" height="170" rx="13"/>
+    <text class="offset" x="185" y="238" text-anchor="middle">0x000–0x1FF</text>
+    <text class="node-title" x="185" y="278" text-anchor="middle">512 NOP slots</text>
+    <text class="node-sub" x="185" y="306" text-anchor="middle">one slot per syscall ID</text>
+    <text class="node-sub" x="185" y="346" text-anchor="middle">512 bytes</text>
+
+    <rect class="node code" x="365" y="205" width="185" height="170" rx="13"/>
+    <text class="offset" x="457" y="238" text-anchor="middle">0x200–0x206</text>
+    <text class="node-title" x="457" y="278" text-anchor="middle">Stack adjust</text>
+    <text class="node-sub" x="457" y="306" text-anchor="middle">sub rsp, 0x80</text>
+    <text class="node-sub" x="457" y="346" text-anchor="middle">7 bytes</text>
+
+    <rect class="node code" x="610" y="205" width="235" height="170" rx="13"/>
+    <text class="offset" x="727" y="238" text-anchor="middle">0x207–0x210</text>
+    <text class="node-title" x="727" y="278" text-anchor="middle">movabs r11, imm64</text>
+    <text class="node-sub" x="727" y="306" text-anchor="middle">49 BB · 8-byte address</text>
+    <text class="node-sub" x="727" y="346" text-anchor="middle">immediate begins at 0x209</text>
+
+    <rect class="node code" x="905" y="205" width="190" height="170" rx="13"/>
+    <text class="offset" x="1000" y="238" text-anchor="middle">0x211–0x213</text>
+    <text class="node-title" x="1000" y="278" text-anchor="middle">jmp r11</text>
+    <text class="node-sub" x="1000" y="306" text-anchor="middle">41 FF E3</text>
+    <text class="node-sub" x="1000" y="346" text-anchor="middle">3 bytes</text>
+
+    <rect class="node hook" x="1155" y="205" width="200" height="170" rx="13"/>
+    <text class="node-title" x="1255" y="255" text-anchor="middle">asm_syscall_hook</text>
+    <text class="node-sub" x="1255" y="285" text-anchor="middle">ELF relocation target</text>
+    <text class="node-sub" x="1255" y="325" text-anchor="middle">.sys offset 0x4FC8</text>
+  </g>
+
+  <rect class="card" x="50" y="440" width="650" height="145" rx="14"/>
+  <text class="card-title" x="76" y="472">Offset derivation</text>
+  <text class="card-text" x="76" y="504">0x209 = 0x200 + 7-byte prologue + 2-byte movabs opcode.</text>
+  <text class="card-text" x="76" y="532">The 8-byte immediate stores the hook address.</text>
+
+  <rect class="card" x="720" y="440" width="670" height="145" rx="14"/>
+  <text class="card-title" x="746" y="472">Symbol evidence</text>
+  <text class="card-text" x="746" y="504">The .sys relocation at 0x4FC8 is R_X86_64_GLOB_DAT</text>
+  <text class="card-text" x="746" y="532">for asm_syscall_hook.</text>
+</svg>

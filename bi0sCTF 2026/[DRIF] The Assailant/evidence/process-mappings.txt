@@ -1,0 +1,17 @@
+Commands from scripts/ (run with the supplied LiME image):
+  PowerShell: $env:ASSAILANT_MEMORY = 'PATH_TO_memorydump.raw'
+  python scripts/q9_map_addresses.py
+  python scripts/q10_extract_libraries.py
+
+Q9 output:
+  task_struct candidate: physical=0x13e028000 pid=3521 comm=sleep
+  mod=0x77afffdbc000 sys=0x77afffdc1000
+  answer=0x77afffdbc000_0x77afffdc1000
+
+Q10 resident-page recovery:
+  .mod pages [0, 1, 2, 3] bytes 16384
+       sha256 6891d48465198b7abdb604efe140f8504a0be0ba626d1604399ff681858535f7
+  .sys pages [0, 1, 2, 3, 4] bytes 20480
+       sha256 d98260567cc465e1d354791cc9643d219a93262b9b0de9f6ed53f48f2117898f
+
+Only resident pages were reconstructed; absent pages are zero-filled.

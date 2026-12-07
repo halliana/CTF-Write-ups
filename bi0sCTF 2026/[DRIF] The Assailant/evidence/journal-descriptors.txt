@@ -1,0 +1,9 @@
+Command:
+  python scripts/disk_evidence.py PATH_TO_evidence1.vmdk
+
+Accepted Q6 sequence order, recorded in the image's descriptor-block order:
+  sequence=54994 descriptor=16767 data=16772 inode_refs=[]
+  sequence=55079 descriptor=17923 data=17928 inode_refs=[('x', 1182430)]
+  sequence=52560 descriptor=24112 data=24117 inode_refs=[('systemd-private-...', 1182430)]
+
+The journal is circular. These are selected question-relevant records, not every write to the directory block.

@@ -1,0 +1,7 @@
+Command used on the supplied sparse image:
+  python scripts/disk_evidence.py PATH_TO_evidence1.vmdk
+
+Verified output:
+  VMDK: sectors=62914560 grain=65536 bytes
+  ext4: partition_lba=4096..62912511 block_size=4096 inodes_per_group=8192
+  Linux partition byte offset: 4096 * 512 = 2097152
